@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
-import { CookieBanner } from "@/components/cookie-banner"
 import { CommunesPageContent } from "@/components/communes-page-content"
 
 /**
@@ -74,7 +73,6 @@ export default function CommunesPage() {
         <CommunesPageContent />
       </main>
       <Footer />
-      <CookieBanner />
     </div>
   )
 }

@@ -11,7 +11,6 @@ import { Pricing } from "@/components/pricing"
 import { FAQ } from "@/components/faq"
 import { Footer } from "@/components/footer"
 import { BackgroundMountains } from "@/components/background-mountains"
-import { CookieBanner } from "@/components/cookie-banner"
 import { SeoHomepageContent } from "@/components/seo-homepage-content"
 import type { Metadata } from "next"
 
@@ -74,7 +73,6 @@ export default function Home() {
         <FAQ />
       </main>
       <Footer />
-      <CookieBanner />
     </div>
   )
 }
