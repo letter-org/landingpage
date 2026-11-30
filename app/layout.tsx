@@ -1,7 +1,8 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
+import { ConsentedAnalytics } from "@/components/analytics-consent"
+import { CookieBanner } from "@/components/cookie-banner"
 import "./globals.css"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -113,7 +114,8 @@ export default function RootLayout({
       <body className={`font-sans antialiased`} suppressHydrationWarning>
         <StructuredData />
         {children}
-        <Analytics />
+        <ConsentedAnalytics />
+        <CookieBanner />
         <Toaster />
       </body>
     </html>

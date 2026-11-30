@@ -25,6 +25,7 @@ import {
 import { Label } from "@/components/ui/label"
 import { Loader2, CheckCircle2, Sparkles } from "lucide-react"
 import { toast } from "sonner"
+import { trackEvent } from "@/lib/analytics"
 
 const segmentLabels: Record<string, string> = {
   pme: "PME & indépendants",
@@ -114,6 +115,7 @@ export function B2BLeadDialog({ open, onOpenChange, segment }: B2BLeadDialogProp
       }
 
       setIsSuccess(true)
+      trackEvent("generate_lead")
       toast.success("Demande envoyée avec succès !")
     } catch (error) {
       toast.error("Une erreur est survenue. Veuillez réessayer.")

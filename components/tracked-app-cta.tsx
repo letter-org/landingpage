@@ -1,6 +1,7 @@
 "use client"
 
 import { track } from "@vercel/analytics"
+import { analyticsGranted, productionHost, trackEvent } from "@/lib/analytics"
 import { buildTrackedAppHref, type TrackedAppPlacement } from "@/lib/app-urls"
 import type { ReactNode } from "react"
 
@@ -24,11 +25,13 @@ export function TrackedAppCta({ campaign, placement, pageSlug, className, childr
       rel="noopener noreferrer"
       className={className}
       onClick={() => {
-        track("modele_app_cta_click", {
-          page_slug: pageSlug,
-          placement,
-          campaign,
-        })
+        if (productionHost(window.location.hostname) && analyticsGranted()) {
+          track("modele_app_cta_click", {
+            placement,
+            campaign,
+          })
+        }
+        trackEvent("cta_click", { campaign, placement })
       }}
     >
       {children}

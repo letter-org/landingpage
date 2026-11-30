@@ -12,6 +12,7 @@ import {
 } from "./ui/dialog"
 import { Checkbox } from "./ui/checkbox"
 import { Label } from "./ui/label"
+import { setAnalyticsConsent } from "@/lib/analytics"
 
 const COOKIE_CONSENT_KEY = "nextletter-cookie-consent"
 
@@ -30,6 +31,10 @@ export function CookieBanner() {
     // Check if consent was already given (only on client side)
     if (typeof window === "undefined") return
     
+    if (document.cookie.includes("nextletter_analytics=")) {
+      setAnalyticsEnabled(document.cookie.includes("nextletter_analytics=granted"))
+      return
+    }
     const consent = localStorage.getItem(COOKIE_CONSENT_KEY)
     if (!consent) {
       // Show banner after a short delay for better UX
@@ -61,6 +66,7 @@ export function CookieBanner() {
     }
     localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(consent))
     setAnalyticsEnabled(analytics)
+    setAnalyticsConsent(analytics)
     
     // Initialize analytics if enabled
     if (analytics) {
@@ -85,7 +91,13 @@ export function CookieBanner() {
     setShowSettings(false)
   }
 
-  if (!showBanner) return null
+  if (!showBanner) {
+    return (
+      <button type="button" onClick={() => setShowBanner(true)} className="fixed bottom-4 right-4 z-40 rounded-full border bg-card px-3 py-2 text-sm shadow">
+        Cookies
+      </button>
+    )
+  }
 
   return (
     <>
