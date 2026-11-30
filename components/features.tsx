@@ -82,7 +82,7 @@ function getRandomModel() {
 // Composant pour les bulles de modèles
 function ModelBubbles({ isVisible, cardRef, onMouseEnter, onMouseLeave }: { 
   isVisible: boolean
-  cardRef: React.RefObject<HTMLDivElement>
+  cardRef: React.RefObject<HTMLDivElement | null>
   onMouseEnter: () => void
   onMouseLeave: () => void
 }) {

@@ -19,7 +19,7 @@ const audiences = [
     icon: User,
     title: "Particuliers",
     description: "Résiliation de contrats, réclamations, démarches administratives simplifiées.",
-    segment: null as const,
+    segment: null,
   },
   {
     icon: Briefcase,

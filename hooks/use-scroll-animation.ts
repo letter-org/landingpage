@@ -51,7 +51,7 @@ export function useCountAnimation(
 ) {
   const [count, setCount] = useState(0)
   const [hasStarted, setHasStarted] = useState(false)
-  const { ref, isVisible } = useScrollAnimation<HTMLSpanElement>()
+  const { ref, isVisible } = useScrollAnimation<HTMLDivElement>()
 
   useEffect(() => {
     if (startOnVisible && !isVisible) return
