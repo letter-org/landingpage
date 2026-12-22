@@ -171,8 +171,8 @@ export function trackEvent(name: string, params: Record<string, string | number>
 function ensureGtag(): void {
   if (window.gtag) return
   window.dataLayer = window.dataLayer || []
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer?.push(args)
+  window.gtag = function gtag() {
+    window.dataLayer?.push(arguments)
   }
   window.gtag("consent", "default", deniedConsent())
   window.gtag("js", new Date())
