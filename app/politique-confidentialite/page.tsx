@@ -71,6 +71,17 @@ export default function PolitiqueConfidentialitePage() {
           </section>
 
           <section className="mb-8">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">3 bis. Mesure d&apos;audience</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Uniquement avec votre consentement, nous utilisons Google Analytics (Google Ireland Limited) et Vercel Analytics
+              pour mesurer la fréquentation et l&apos;utilisation de nos services : pages consultées, actions effectuées,
+              informations sur l&apos;appareil et le navigateur, localisation approximative et identifiants enregistrés dans des cookies.
+              Ces données peuvent être traitées à l&apos;étranger, notamment dans l&apos;Union européenne et aux États-Unis.
+              Vous pouvez retirer votre consentement à tout moment avec le bouton Cookies.
+            </p>
+          </section>
+
+          <section className="mb-8">
             <h2 className="text-2xl font-semibold text-foreground mb-4">4. Conservation des données</h2>
             <p className="text-muted-foreground leading-relaxed">
               Les données sont conservées pendant une durée limitée, proportionnelle à la finalité du service, puis supprimées ou anonymisées.
